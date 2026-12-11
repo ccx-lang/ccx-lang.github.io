@@ -1,0 +1,30 @@
+/* Colors follow the CCX logo: warm gray #5D5658, amber #FCD18E, ink #1B1F27. */
+
+:root {
+	--sl-color-accent-low: #3a2d17;
+	--sl-color-accent: #c8963e;
+	--sl-color-accent-high: #fcd18e;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ecebea;
+	--sl-color-gray-2: #c4c0c1;
+	--sl-color-gray-3: #9b9597;
+	--sl-color-gray-4: #5d5658;
+	--sl-color-gray-5: #403b3d;
+	--sl-color-gray-6: #2a2628;
+	--sl-color-black: #1b1f27;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fbe9c9;
+	--sl-color-accent: #8a5a12;
+	--sl-color-accent-high: #3d2908;
+	--sl-color-white: #1b1f27;
+	--sl-color-gray-1: #2a2628;
+	--sl-color-gray-2: #403b3d;
+	--sl-color-gray-3: #5d5658;
+	--sl-color-gray-4: #8d8789;
+	--sl-color-gray-5: #c4c0c1;
+	--sl-color-gray-6: #ecebea;
+	--sl-color-gray-7: #f6f5f4;
+	--sl-color-black: #ffffff;
+}

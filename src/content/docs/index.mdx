@@ -1,0 +1,86 @@
+---
+title: CCX
+description: CCX 是可自举的现代 C 语言，按目标直接生成机器码，并用内置链接器生成可执行产物。
+template: splash
+hero:
+  tagline: 沿用 C 的声明、类型、表达式和语句，加入模块和结构体方法。编译器可以自举，按目标直接生成机器码，并用内置链接器输出可执行文件。
+  image:
+    file: ../../assets/ccx.svg
+  actions:
+    - text: 快速上手
+      link: /start/quick-start/
+      icon: right-arrow
+    - text: CCX 是什么
+      link: /start/what-is-ccx/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/ccx-lang/ccx
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+```ccx title="counter.ccx"
+module example.counter;
+
+struct Counter {
+    int value;
+};
+
+impl Counter {
+    void add(int delta) {
+        self->value += delta;
+    }
+
+    int get(void) const {
+        return self->value;
+    }
+}
+
+int main(void) {
+    struct Counter counter = {0};
+    counter.add(40);
+    counter.add(2);
+    return counter.get();
+}
+```
+
+```sh
+ccx --target=aarch64-macos-lp64 --emit=exe counter.ccx -o counter
+./counter; echo $?    # 42
+```
+
+<CardGrid>
+	<Card title="C 的写法" icon="seti:c">
+		声明、类型、表达式和语句沿用 C，关键字和内建正在向 C23 的拼写对齐。CCX 不编译 C 源码，C 编译器生成的对象可以直接链接。
+	</Card>
+	<Card title="模块与方法" icon="puzzle">
+		用 `module` 和 `import` 组织代码，取代 `#include`。`impl` 为结构体添加方法，点调用和箭头调用都只求值接收者一次。
+	</Card>
+	<Card title="直接生成机器码" icon="rocket">
+		目标包描述指令编码、ABI 和重定位。编译器不依赖外部汇编器或链接器，直接输出 ELF、Mach-O、PE 或 Wasm。
+	</Card>
+	<Card title="可自举" icon="approve-check">
+		三个 Linux 目标和两个 macOS 目标都能从种子连续重建三代编译器，第二代和第三代逐字节一致。
+	</Card>
+</CardGrid>
+
+## 支持的目标
+
+| 输出 | 目标 |
+| --- | --- |
+| Linux 静态 ELF | `riscv64-linux-lp64`、`aarch64-linux-lp64`、`x86-64-linux-lp64` |
+| macOS Mach-O | `aarch64-macos-lp64`、`x86-64-macos-lp64` |
+| Windows x64 COFF 对象与 PE32+ 命令行程序 | `x86-64-windows-llp64` |
+| RV64 裸机 ELF | `riscv64-none-lp64` |
+| WebAssembly Core 1.0 | `wasm32-none` |
+
+每个目标的验证方式和限制见[支持的目标](/targets/support/)。
+
+<CardGrid>
+	<LinkCard title="安装" description="一键安装发布版，或从源码构建宿主版。" href="/start/install/" />
+	<LinkCard title="给 C 程序员" description="按主题对照 CCX 与 C 的异同。" href="/start/for-c-programmers/" />
+	<LinkCard title="语言参考" description="词法、模块、类型、表达式、语句与方法的规则。" href="/reference/notation/" />
+	<LinkCard title="不兼容变更" description="0.x 阶段每个版本的不兼容变更与迁移方法。" href="/project/breaking-changes/" />
+</CardGrid>
