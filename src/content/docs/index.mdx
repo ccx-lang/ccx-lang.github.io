@@ -2,10 +2,10 @@
 title: CCX
 description: CCX 是可自举的现代 C 语言，按目标直接生成机器码，并用内置链接器生成可执行产物。
 template: splash
+editLink: false
+lastUpdated: false
 hero:
-  tagline: 沿用 C 的声明、类型、表达式和语句，加入模块和结构体方法。编译器可以自举，按目标直接生成机器码，并用内置链接器输出可执行文件。
-  image:
-    file: ../../assets/ccx.svg
+  tagline: 一门可自举的现代 C。沿用 C 的声明、类型、表达式和语句，加入模块与结构体方法，按目标直接生成机器码，内置链接器输出可执行文件。
   actions:
     - text: 快速上手
       link: /start/quick-start/
@@ -20,36 +20,6 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
-
-```ccx title="counter.ccx"
-module example.counter;
-
-struct Counter {
-    int value;
-};
-
-impl Counter {
-    void add(int delta) {
-        self->value += delta;
-    }
-
-    int get(void) const {
-        return self->value;
-    }
-}
-
-int main(void) {
-    struct Counter counter = {0};
-    counter.add(40);
-    counter.add(2);
-    return counter.get();
-}
-```
-
-```sh
-ccx --target=aarch64-macos-lp64 --emit=exe counter.ccx -o counter
-./counter; echo $?    # 42
-```
 
 <CardGrid>
 	<Card title="C 的写法" icon="seti:c">
@@ -68,13 +38,41 @@ ccx --target=aarch64-macos-lp64 --emit=exe counter.ccx -o counter
 
 ## 支持的目标
 
-| 输出 | 目标 |
-| --- | --- |
-| Linux 静态 ELF | `riscv64-linux-lp64`、`aarch64-linux-lp64`、`x86-64-linux-lp64` |
-| macOS Mach-O | `aarch64-macos-lp64`、`x86-64-macos-lp64` |
-| Windows x64 COFF 对象与 PE32+ 命令行程序 | `x86-64-windows-llp64` |
-| RV64 裸机 ELF | `riscv64-none-lp64` |
-| WebAssembly Core 1.0 | `wasm32-none` |
+<div class="target-list">
+	<div class="target-row">
+		<div class="target-format">Linux 静态 ELF</div>
+		<div class="target-chips">
+			<code>riscv64-linux-lp64</code>
+			<code>aarch64-linux-lp64</code>
+			<code>x86-64-linux-lp64</code>
+		</div>
+	</div>
+	<div class="target-row">
+		<div class="target-format">macOS Mach-O</div>
+		<div class="target-chips">
+			<code>aarch64-macos-lp64</code>
+			<code>x86-64-macos-lp64</code>
+		</div>
+	</div>
+	<div class="target-row">
+		<div class="target-format">Windows x64 COFF 对象与 PE32+ 命令行程序</div>
+		<div class="target-chips">
+			<code>x86-64-windows-llp64</code>
+		</div>
+	</div>
+	<div class="target-row">
+		<div class="target-format">RV64 裸机 ELF</div>
+		<div class="target-chips">
+			<code>riscv64-none-lp64</code>
+		</div>
+	</div>
+	<div class="target-row">
+		<div class="target-format">WebAssembly Core 1.0</div>
+		<div class="target-chips">
+			<code>wasm32-none</code>
+		</div>
+	</div>
+</div>
 
 每个目标的验证方式和限制见[支持的目标](/targets/support/)。
 
@@ -82,5 +80,5 @@ ccx --target=aarch64-macos-lp64 --emit=exe counter.ccx -o counter
 	<LinkCard title="安装" description="一键安装发布版，或从源码构建宿主版。" href="/start/install/" />
 	<LinkCard title="给 C 程序员" description="按主题对照 CCX 与 C 的异同。" href="/start/for-c-programmers/" />
 	<LinkCard title="语言参考" description="词法、模块、类型、表达式、语句与方法的规则。" href="/reference/notation/" />
-	<LinkCard title="不兼容变更" description="0.x 阶段每个版本的不兼容变更与迁移方法。" href="/project/breaking-changes/" />
+	<LinkCard title="更新记录" description="开发版与已发布版本的变更，按编译器组成部分分组。" href="/project/changelog/" />
 </CardGrid>

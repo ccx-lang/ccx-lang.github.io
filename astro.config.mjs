@@ -26,6 +26,9 @@ export default defineConfig({
 			editLink: { baseUrl: 'https://github.com/ccx-lang/ccx-lang.github.io/edit/main/' },
 			lastUpdated: true,
 			customCss: ['./src/styles/theme.css'],
+			components: {
+				Hero: './src/components/Hero.astro',
+			},
 			expressiveCode: {
 				shiki: { langs: [...cGrammar, ccxGrammar] },
 			},
